@@ -1,12 +1,12 @@
 :root {
-  --forest: #263d32;
-  --deep-forest: #1d2b24;
-  --ivory: #f5f1e8;
-  --wood: #8a6246;
-  --sand: #d8c7a7;
-  --charcoal: #38372f;
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --sans: "Manrope", Arial, sans-serif;
+  --forest: var(--color-forest);
+  --deep-forest: var(--color-forest-deep);
+  --ivory: var(--color-ivory);
+  --wood: var(--color-wood);
+  --sand: var(--color-sand);
+  --charcoal: var(--color-charcoal);
+  --serif: var(--font-heading);
+  --sans: var(--font-body);
 }
 
 * { box-sizing: border-box; }
@@ -17,7 +17,7 @@ a { color: inherit; }
 .skip-link:focus { z-index: 20; left: 1rem; top: 1rem; width: auto; height: auto; padding: .75rem 1rem; background: var(--ivory); color: var(--deep-forest); clip: auto; }
 .container { width: min(100% - 3rem, 1180px); margin-inline: auto; }
 
-.site-header { position: fixed; z-index: 10; top: 0; width: 100%; color: var(--ivory); transition: background-color .3s ease, box-shadow .3s ease; }
+.site-header { position: fixed; z-index: 10; top: 0; width: 100%; min-height: 0; color: var(--ivory); background: transparent; border-bottom: 0; transition: background-color .3s ease, box-shadow .3s ease; }
 .site-header.is-scrolled { background: rgba(29, 43, 36, .96); box-shadow: 0 1px 0 rgba(245, 241, 232, .15); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; width: min(100% - 3rem, 1280px); min-height: 5.75rem; margin-inline: auto; }
 .brand { display: block; line-height: 0; }.brand img { width: 9.6rem; height: auto; object-fit: contain; }
@@ -30,7 +30,7 @@ a { color: inherit; }
 .hero { position: relative; display: grid; min-height: max(85svh, 42rem); overflow: hidden; color: var(--ivory); isolation: isolate; }
 .hero-media, .hero-overlay { position: absolute; inset: 0; }.hero-media { z-index: -2; background: var(--forest) url("../images/photos/hero-cabana.jpg") center 58% / cover no-repeat; }.hero-overlay { z-index: -1; background: rgba(17, 31, 24, .39); }
 .hero-content { align-self: center; padding-top: 7.25rem; padding-bottom: 4.5rem; }.eyebrow { margin: 0 0 1.35rem; font-size: .68rem; font-weight: 700; letter-spacing: .17em; line-height: 1.5; text-transform: uppercase; }
-h1, h2 { margin: 0; font-family: var(--serif); font-weight: 600; letter-spacing: -.025em; }h1 { max-width: 730px; font-size: clamp(3.5rem, 7.25vw, 6.9rem); line-height: .89; }.hero-copy { max-width: 30rem; margin: 2rem 0 2.25rem; font-size: clamp(.96rem, 1.4vw, 1.08rem); line-height: 1.8; }.button--primary { background: var(--ivory); color: var(--deep-forest); }.button--primary:hover { background: var(--sand); }
+h1, h2 { margin: 0; font-family: var(--serif); font-weight: 600; letter-spacing: -.025em; }h1 { max-width: 730px; font-size: clamp(3.5rem, 7.25vw, 6.9rem); line-height: .89; }.hero h1, .hero .eyebrow { color: var(--ivory); }.hero-copy { max-width: 30rem; margin: 2rem 0 2.25rem; font-size: clamp(.96rem, 1.4vw, 1.08rem); line-height: 1.8; }.button--primary { background: var(--ivory); color: var(--deep-forest); }.button--primary:hover { background: var(--sand); }
 .scroll-cue { position: absolute; right: max(1.5rem, calc((100vw - 1180px) / 2)); bottom: 2.5rem; display: flex; align-items: center; gap: .8rem; color: var(--ivory); font-size: .6rem; font-weight: 700; letter-spacing: .13em; text-decoration: none; text-transform: uppercase; transform: rotate(-90deg); transform-origin: right bottom; }.scroll-cue i { display: block; width: 2.8rem; height: 1px; background: currentColor; }
 .intro { padding: 9rem 0; background: var(--ivory); }.intro .eyebrow { color: var(--wood); }.intro h2 { max-width: 42rem; color: var(--forest); font-size: clamp(3rem, 5vw, 5rem); line-height: .95; }.section-anchor { min-height: 1px; }
 

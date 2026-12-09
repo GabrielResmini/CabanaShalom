@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Design system | Cabana Shalom</title>
+  <meta name="theme-color" content="#263D32">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+
+  <link rel="stylesheet" href="/assets/css/variables.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <style>
+    /* Estilos exclusivos desta página de referência */
+    .swatch { height: 6rem; border-radius: var(--radius-medium); border: 1px solid var(--color-border); }
+    .swatch-label { font-size: 0.875rem; margin-top: var(--space-1); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+
+  <main id="conteudo">
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Página interna de referência</p>
+        <h1>Design system</h1>
+        <p class="lead">Página de teste dos estilos. Os textos abaixo são apenas exemplos de tipografia. Pode ser removida antes da publicação.</p>
+      </div>
+    </section>
+
+    <section class="section section--sand">
+      <div class="container">
+        <h2>Cores</h2>
+        <div class="grid grid--3">
+          <div><div class="swatch" style="background: var(--color-forest)"></div><p class="swatch-label">Verde-floresta · #263D32</p></div>
+          <div><div class="swatch" style="background: var(--color-forest-deep)"></div><p class="swatch-label">Verde profundo · #1D2B24</p></div>
+          <div><div class="swatch" style="background: var(--color-ivory)"></div><p class="swatch-label">Marfim natural · #F5F1E8</p></div>
+          <div><div class="swatch" style="background: var(--color-wood)"></div><p class="swatch-label">Madeira · #8A6246</p></div>
+          <div><div class="swatch" style="background: var(--color-sand)"></div><p class="swatch-label">Areia · #D8C7A7</p></div>
+          <div><div class="swatch" style="background: var(--color-charcoal)"></div><p class="swatch-label">Carvão natural · #38372F</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container stack">
+        <h2>Tipografia</h2>
+        <h1>Um refúgio em meio à natureza.</h1>
+        <h2>Título de seção</h2>
+        <h3>Título de cartão</h3>
+        <p class="lead">A tranquilidade está nos detalhes. Texto de destaque em Manrope.</p>
+        <p>Texto corrido em tamanho confortável, com altura de linha generosa para leitura no celular. <a href="#conteudo">Exemplo de link</a>.</p>
+      </div>
+    </section>
+
+    <section class="section section--sand">
+      <div class="container stack">
+        <h2>Botões</h2>
+        <div class="row">
+          <!-- TODO: trocar "#" pelo link do WhatsApp (https://wa.me/NUMERO) quando o número for informado -->
+          <a class="btn btn--primary" href="#">Consultar disponibilidade</a>
+          <a class="btn btn--secondary" href="#">Botão secundário</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--forest">
+      <div class="container stack">
+        <h2>Seção verde</h2>
+        <p>Variação de seção escura, com botões adaptados.</p>
+        <div class="row">
+          <a class="btn btn--primary" href="#">Consultar disponibilidade</a>
+          <a class="btn btn--secondary" href="#">Botão secundário</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Cartões, ícones e mídia</h2>
+        <div class="grid grid--2">
+          <article class="card">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 10h2v9h12v-9h2z"/></svg>
+            <h3>Título do cartão</h3>
+            <p>Texto de exemplo. Cantos levemente arredondados, borda suave e sombra discreta.</p>
+          </article>
+          <figure class="media media--photo" role="img" aria-label="Espaço reservado para fotografia"></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Rodapé em verde profundo.</p>
+    </div>
+  </footer>
+</body>
+</html>

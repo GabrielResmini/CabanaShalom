@@ -1,0 +1,86 @@
+/* Componentes reutilizáveis */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-forest);
+  color: var(--color-ivory);
+  z-index: 1000;
+}
+.skip-link:focus { left: 0; }
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.75rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+.btn--primary { background: var(--color-forest); color: var(--color-ivory); }
+.btn--primary:hover { background: var(--color-forest-deep); color: var(--color-ivory); }
+.btn--secondary { background: transparent; color: var(--color-forest); border-color: var(--color-forest); }
+.btn--secondary:hover { background: var(--color-forest); color: var(--color-ivory); }
+
+/* Em fundos escuros */
+.section--forest .btn--primary, .section--dark .btn--primary { background: var(--color-ivory); color: var(--color-forest); }
+.section--forest .btn--primary:hover, .section--dark .btn--primary:hover { background: var(--color-sand); color: var(--color-forest-deep); }
+.section--forest .btn--secondary, .section--dark .btn--secondary { color: var(--color-ivory); border-color: var(--color-ivory); }
+.section--forest .btn--secondary:hover, .section--dark .btn--secondary:hover { background: var(--color-ivory); color: var(--color-forest); }
+
+/* Cartões */
+.card {
+  background: var(--color-ivory);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-soft);
+}
+.section--sand .card { background: var(--color-bg); }
+
+/* Ícones lineares (SVG inline com stroke: currentColor) */
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: var(--color-wood);
+}
+
+/* Mídia: fotos e vídeos com proporção fixa para evitar saltos de layout */
+.media {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-medium);
+  background: var(--color-sand);
+}
+.media > img, .media > video { width: 100%; height: 100%; object-fit: cover; }
+.media--wide { aspect-ratio: 16 / 9; }
+.media--photo { aspect-ratio: 3 / 2; }
+.media--square { aspect-ratio: 1 / 1; }
+
+/* Texto de apoio */
+.eyebrow {
+  margin-bottom: var(--space-1);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-wood);
+}
+.section--forest .eyebrow, .section--dark .eyebrow { color: var(--color-sand); }
+.lead { font-size: 1.25rem; line-height: 1.6; }

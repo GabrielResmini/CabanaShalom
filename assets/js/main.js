@@ -2,7 +2,7 @@ const header = document.querySelector('[data-header]');
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const navigation = document.querySelector('[data-navigation]');
 
-const setHeaderState = () => header.classList.toggle('is-scrolled', window.scrollY > 24);
+const setHeaderState = () => header?.classList.toggle('is-scrolled', window.scrollY > 24);
 setHeaderState();
 window.addEventListener('scroll', setHeaderState, { passive: true });
 
