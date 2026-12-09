@@ -16,6 +16,7 @@ CabanaShalom/
 ├── .gitignore
 ├── README.md
 ├── pages/                  # Demais páginas do site (além da inicial)
+│   └── design-system.html  # Página interna de teste dos estilos (noindex)
 └── assets/
     ├── css/
     │   ├── variables.css   # Design tokens (cores, tipografia, espaçamentos)
@@ -48,6 +49,24 @@ npx serve .
 
 Depois acesse `http://localhost:8000`. A extensão **Live Server**, do VS Code, também funciona.
 
+## Design system
+
+Identidade "luxo natural": madeira e natureza como protagonistas, com bastante espaço visual. Os tokens ficam em `assets/css/variables.css`.
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--color-forest` | `#263D32` | Cor institucional, botão principal, títulos |
+| `--color-forest-deep` | `#1D2B24` | Rodapé e seções escuras |
+| `--color-ivory` | `#F5F1E8` | Fundo principal |
+| `--color-wood` | `#8A6246` | Detalhes, ícones, links em hover |
+| `--color-sand` | `#D8C7A7` | Fundos secundários |
+| `--color-charcoal` | `#38372F` | Texto principal |
+
+- **Fontes:** Cormorant Garamond (títulos) e Manrope (textos e interface), carregadas do Google Fonts com `display=swap`. Se falharem, entram Georgia e Arial.
+- **Classes disponíveis:** `.container`, `.section` (+ `--sand`, `--forest`, `--dark`), `.grid` (+ `--2`, `--3`), `.btn` (+ `--primary`, `--secondary`), `.card`, `.icon`, `.media` (+ `--wide`, `--photo`, `--square`), `.eyebrow`, `.lead`.
+- **Contraste:** texto carvão sobre marfim 10,6:1; marfim sobre verde-floresta 10,4:1; madeira sobre marfim 4,8:1 (passa AA). **Não usar texto madeira sobre areia** (3,2:1, abaixo do mínimo).
+- **Como testar:** com o servidor local rodando, abra `/pages/design-system.html`. Essa página não deve ser divulgada e pode ser removida antes da publicação.
+
 ## Hospedagem
 
 Por ser 100% estático, basta publicar a raiz do repositório em qualquer serviço de hospedagem estática:
@@ -68,5 +87,6 @@ Por ser 100% estático, basta publicar a raiz do repositório em qualquer servi�
 ## Pendências desta etapa
 
 - Definir `meta description`, favicon e domínio (para `sitemap.xml` e `robots.txt`).
-- Definir identidade visual (cores, tipografia) em `variables.css`.
+- Informar o número do WhatsApp para o botão "Consultar disponibilidade".
+- Decidir se as fontes serão hospedadas localmente em `assets/fonts/` (mais rápido e sem dependência externa).
 - Receber o conteúdo oficial (textos, fotos, contatos) antes de montar as páginas.
