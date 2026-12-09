@@ -16,3 +16,5 @@ menuToggle?.addEventListener('click', () => {
 navigation?.addEventListener('click', (event) => {
   if (event.target.matches('a') && navigation.classList.contains('is-open')) menuToggle.click();
 });
+
+document.querySelector('[data-current-year]')?.replaceChildren(String(new Date().getFullYear()));
