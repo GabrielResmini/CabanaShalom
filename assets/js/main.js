@@ -2,6 +2,12 @@ const header = document.querySelector('[data-header]');
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const navigation = document.querySelector('[data-navigation]');
 const backToTop = document.querySelector('[data-back-to-top]');
+const conversion = document.querySelector('.experience-closing');
+
+if (conversion) {
+  conversion.classList.add('experience-closing--final');
+  document.querySelector('main')?.append(conversion);
+}
 
 const setHeaderState = () => {
   header?.classList.toggle('is-scrolled', window.scrollY > 24);
@@ -79,13 +85,14 @@ if (gallery) {
   const closeGallery = gallery.querySelector('[data-gallery-close]');
   let galleryIndex = 0;
   let galleryTrigger;
+  let touchStartX = 0;
 
   const showGalleryImage = (index) => {
     galleryIndex = (index + galleryButtons.length) % galleryButtons.length;
     const image = galleryButtons[galleryIndex].querySelector('img');
     galleryImage.src = image.currentSrc || image.src;
     galleryImage.alt = image.alt;
-    galleryCaption.textContent = image.alt;
+    galleryCaption.textContent = `${galleryIndex + 1} / ${galleryButtons.length} · ${image.alt}`;
   };
   const openGallery = (index) => {
     galleryTrigger = galleryButtons[index];
@@ -106,6 +113,8 @@ if (gallery) {
   gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => showGalleryImage(galleryIndex - 1));
   gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => showGalleryImage(galleryIndex + 1));
   galleryLightbox?.addEventListener('click', (event) => { if (event.target === galleryLightbox) hideGallery(); });
+  galleryLightbox?.addEventListener('touchstart', (event) => { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
+  galleryLightbox?.addEventListener('touchend', (event) => { const delta = event.changedTouches[0].screenX - touchStartX; if (Math.abs(delta) > 45) showGalleryImage(galleryIndex + (delta > 0 ? -1 : 1)); }, { passive: true });
   document.addEventListener('keydown', (event) => {
     if (galleryLightbox.hidden) return;
     if (event.key === 'Escape') hideGallery();
