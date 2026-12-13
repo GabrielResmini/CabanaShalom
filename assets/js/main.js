@@ -68,3 +68,48 @@ if (carousel) {
   lightbox?.addEventListener('click', (event) => { if (event.target === lightbox) closeLightbox(); });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !lightbox.hidden) closeLightbox(); });
 }
+
+const gallery = document.querySelector('[data-gallery]');
+
+if (gallery) {
+  const galleryButtons = [...gallery.querySelectorAll('[data-gallery-open]')];
+  const galleryLightbox = gallery.querySelector('[data-gallery-lightbox]');
+  const galleryImage = gallery.querySelector('[data-gallery-lightbox-image]');
+  const galleryCaption = gallery.querySelector('[data-gallery-lightbox-caption]');
+  const closeGallery = gallery.querySelector('[data-gallery-close]');
+  let galleryIndex = 0;
+  let galleryTrigger;
+
+  const showGalleryImage = (index) => {
+    galleryIndex = (index + galleryButtons.length) % galleryButtons.length;
+    const image = galleryButtons[galleryIndex].querySelector('img');
+    galleryImage.src = image.currentSrc || image.src;
+    galleryImage.alt = image.alt;
+    galleryCaption.textContent = image.alt;
+  };
+  const openGallery = (index) => {
+    galleryTrigger = galleryButtons[index];
+    showGalleryImage(index);
+    galleryLightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeGallery.focus();
+  };
+  const hideGallery = () => {
+    galleryLightbox.hidden = true;
+    galleryImage.src = '';
+    document.body.style.overflow = '';
+    galleryTrigger?.focus();
+  };
+
+  galleryButtons.forEach((button, index) => button.addEventListener('click', () => openGallery(index)));
+  closeGallery?.addEventListener('click', hideGallery);
+  gallery.querySelector('[data-gallery-prev]')?.addEventListener('click', () => showGalleryImage(galleryIndex - 1));
+  gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => showGalleryImage(galleryIndex + 1));
+  galleryLightbox?.addEventListener('click', (event) => { if (event.target === galleryLightbox) hideGallery(); });
+  document.addEventListener('keydown', (event) => {
+    if (galleryLightbox.hidden) return;
+    if (event.key === 'Escape') hideGallery();
+    if (event.key === 'ArrowLeft') showGalleryImage(galleryIndex - 1);
+    if (event.key === 'ArrowRight') showGalleryImage(galleryIndex + 1);
+  });
+}
