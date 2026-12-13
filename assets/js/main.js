@@ -2,6 +2,9 @@ const header = document.querySelector('[data-header]');
 const menuToggle = document.querySelector('[data-menu-toggle]');
 const navigation = document.querySelector('[data-navigation]');
 const backToTop = document.querySelector('[data-back-to-top]');
+const whatsappUrl = document.querySelector('.whatsapp-float')?.href;
+
+if (whatsappUrl) document.querySelectorAll('a[href^="https://wa.me/5549999288001"]').forEach((link) => { link.href = whatsappUrl; });
 const conversion = document.querySelector('.experience-closing');
 
 if (conversion) {

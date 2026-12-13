@@ -1,8 +1,8 @@
 # Cabana Shalom
 
-Site institucional da Cabana Shalom, desenvolvido com HTML, CSS e JavaScript puro, sem frameworks, bibliotecas ou etapa de build. Pronto para hospedagem estática.
+Site institucional da Cabana Shalom, publicado em https://gabrielresmini.github.io/CabanaShalom/ e desenvolvido com HTML, CSS e JavaScript puros para GitHub Pages.
 
-> **Status:** estrutura inicial. O design e o conteúdo ainda não foram desenvolvidos.
+> **Status:** landing page responsiva com galeria, FAQ e contatos. O projeto não usa etapa de build.
 
 ## Estrutura
 
@@ -16,7 +16,7 @@ CabanaShalom/
 ├── .gitignore
 ├── README.md
 ├── pages/                  # Demais páginas do site (além da inicial)
-│   └── design-system.html  # Página interna de teste dos estilos (noindex)
+│   └── design-system.reference.txt # Referência de estilos, não publicada como página
 └── assets/
     ├── css/
     │   ├── variables.css   # Design tokens (cores, tipografia, espaçamentos)
@@ -65,7 +65,7 @@ Identidade "luxo natural": madeira e natureza como protagonistas, com bastante e
 - **Fontes:** Cormorant Garamond (títulos) e Manrope (textos e interface), carregadas do Google Fonts com `display=swap`. Se falharem, entram Georgia e Arial.
 - **Classes disponíveis:** `.container`, `.section` (+ `--sand`, `--forest`, `--dark`), `.grid` (+ `--2`, `--3`), `.btn` (+ `--primary`, `--secondary`), `.card`, `.icon`, `.media` (+ `--wide`, `--photo`, `--square`), `.eyebrow`, `.lead`.
 - **Contraste:** texto carvão sobre marfim 10,6:1; marfim sobre verde-floresta 10,4:1; madeira sobre marfim 4,8:1 (passa AA). **Não usar texto madeira sobre areia** (3,2:1, abaixo do mínimo).
-- **Como testar:** com o servidor local rodando, abra `/pages/design-system.html`. Essa página não deve ser divulgada e pode ser removida antes da publicação.
+- **Referência visual antiga:** `pages/design-system.reference.txt` foi mantida para consulta e não é publicada como página HTML.
 
 ## Hospedagem
 
@@ -79,14 +79,15 @@ Por ser 100% estático, basta publicar a raiz do repositório em qualquer servi�
 - **Responsabilidade por arquivo:** estrutura em HTML, aparência em CSS, comportamento em JS.
 - **CSS:** valores recorrentes ficam em `variables.css`; abordagem mobile-first, com `@media (min-width: ...)` para telas maiores.
 - **JS:** um módulo por funcionalidade em `assets/js/modules/`, registrado em `main.js`.
-- **Novas páginas:** criar em `pages/` como `nome-da-pagina.html`, usando caminhos a partir da raiz (`/assets/...`) para os CSS, JS e mídias.
+- **Novas páginas:** considerar o prefixo `/CabanaShalom/` no GitHub Pages; validar caminhos antes de publicar.
 - **Mídias:** fotos em `assets/images/photos/`, logotipo em `assets/images/logo/`, vídeos em `assets/videos/`. Usar nomes em minúsculas, sem espaços nem acentos (ex.: `foto-01.jpg`), e otimizar o tamanho antes de enviar.
-- **Caminhos:** `index.html` usa caminhos relativos (`assets/...`); `404.html` e as páginas em `pages/` usam caminhos absolutos (`/assets/...`), porque ficam em pastas diferentes da raiz.
+- **Caminhos:** a página inicial usa caminhos relativos (`assets/...`); `404.html` usa caminhos absolutos com prefixo `/CabanaShalom/`.
 - **Acessibilidade:** `lang="pt-BR"`, link "Ir para o conteúdo", foco visível e respeito a `prefers-reduced-motion`.
 
-## Pendências desta etapa
+## Manutenção
 
-- Definir `meta description`, favicon e domínio (para `sitemap.xml` e `robots.txt`).
-- Informar o número do WhatsApp para o botão "Consultar disponibilidade".
-- Decidir se as fontes serão hospedadas localmente em `assets/fonts/` (mais rápido e sem dependência externa).
-- Receber o conteúdo oficial (textos, fotos, contatos) antes de montar as páginas.
+- A URL do site e os metadados usam o caminho do projeto `/CabanaShalom/`.
+- O hero usa `assets/images/photos/hero-cabana.webp` (versão otimizada, 1086 × 1448); o JPEG original é mantido como fallback.
+- O vídeo usado pela página está em `assets/videos/`; o arquivo duplicado da raiz foi removido.
+- O sitemap está em `sitemap.xml`. Envie a URL `https://gabrielresmini.github.io/CabanaShalom/sitemap.xml` pelo Google Search Console.
+- Valores e disponibilidade são consultados pelo WhatsApp. Horários, cancelamento, estadia mínima, taxa pet e orientações de acesso aguardam confirmação da anfitriã.
