@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://gabrielresmini.github.io/CabanaShalom/sitemap.xml
+Sitemap: https://www.cabanashalom.com.br/sitemap.xml
