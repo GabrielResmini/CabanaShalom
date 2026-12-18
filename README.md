@@ -81,7 +81,7 @@ Por ser 100% estático, basta publicar a raiz do repositório em qualquer servi�
 - **JS:** um módulo por funcionalidade em `assets/js/modules/`, registrado em `main.js`.
 - **Novas páginas:** considerar o prefixo `/CabanaShalom/` no GitHub Pages; validar caminhos antes de publicar.
 - **Mídias:** fotos em `assets/images/photos/`, logotipo em `assets/images/logo/`, vídeos em `assets/videos/`. Usar nomes em minúsculas, sem espaços nem acentos (ex.: `foto-01.jpg`), e otimizar o tamanho antes de enviar.
-- **Caminhos:** a página inicial usa caminhos relativos (`assets/...`); `404.html` usa caminhos absolutos com prefixo `/CabanaShalom/`.
+- **Caminhos:** a página inicial usa caminhos relativos (`assets/...`); `404.html` usa caminhos absolutos na raiz (`/assets/...`) do domínio próprio.
 - **Acessibilidade:** `lang="pt-BR"`, link "Ir para o conteúdo", foco visível e respeito a `prefers-reduced-motion`.
 
 ## Manutenção
