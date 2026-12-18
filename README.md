@@ -1,6 +1,6 @@
 # Cabana Shalom
 
-Site institucional da Cabana Shalom, publicado em https://gabrielresmini.github.io/CabanaShalom/ e desenvolvido com HTML, CSS e JavaScript puros para GitHub Pages.
+Site institucional da Cabana Shalom, publicado em https://www.cabanashalom.com.br/ e desenvolvido com HTML, CSS e JavaScript puros para GitHub Pages.
 
 > **Status:** landing page responsiva com galeria, FAQ e contatos. O projeto não usa etapa de build.
 
@@ -86,8 +86,8 @@ Por ser 100% estático, basta publicar a raiz do repositório em qualquer servi�
 
 ## Manutenção
 
-- A URL do site e os metadados usam o caminho do projeto `/CabanaShalom/`.
+- A URL canônica do site e seus metadados usam https://www.cabanashalom.com.br/.
 - O hero usa `assets/images/photos/hero-cabana.webp` (versão otimizada, 1086 × 1448); o JPEG original é mantido como fallback.
 - O vídeo usado pela página está em `assets/videos/`; o arquivo duplicado da raiz foi removido.
-- O sitemap está em `sitemap.xml`. Envie a URL `https://gabrielresmini.github.io/CabanaShalom/sitemap.xml` pelo Google Search Console.
+- O sitemap está em `sitemap.xml`. Envie a URL `https://www.cabanashalom.com.br/sitemap.xml` pelo Google Search Console.
 - Valores e disponibilidade são consultados pelo WhatsApp. Horários, cancelamento, estadia mínima, taxa pet e orientações de acesso aguardam confirmação da anfitriã.
